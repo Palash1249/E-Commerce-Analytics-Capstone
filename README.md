@@ -4,7 +4,7 @@ An end-to-end **E-Commerce Data Analytics** project developed as a capstone proj
 
 ## 🔗 Live Dashboard
 
-> **Coming soon:** The Streamlit dashboard will be deployed after the GitHub repository is connected to Streamlit Community Cloud.
+Live link - https://e-commerce-analytics-capstone.streamlit.app/
 
 ---
 
