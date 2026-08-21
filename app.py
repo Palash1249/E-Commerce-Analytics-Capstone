@@ -20,33 +20,144 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+        /* Main dashboard */
         .block-container {
-            padding-top: 1.4rem;
+            padding-top: 1.35rem;
             padding-bottom: 2rem;
             max-width: 1500px;
         }
-        [data-testid="stMetric"] {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(148,163,184,0.20);
-            border-radius: 10px;
-            padding: 12px 14px;
+
+        [data-testid="stHeader"] {
+            display: none;
         }
-        [data-testid="stMetricLabel"] {
-            font-size: 0.86rem;
-        }
-        [data-testid="stMetricValue"] {
-            font-size: 1.65rem;
-        }
+
         .dashboard-title {
             font-size: 2.15rem;
             font-weight: 750;
+            letter-spacing: -0.02em;
             margin-bottom: 0.1rem;
         }
+
         .dashboard-subtitle {
             color: #94a3b8;
             font-size: 0.95rem;
             margin-bottom: 1.2rem;
         }
+
+        [data-testid="stMetric"] {
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(148,163,184,0.20);
+            border-radius: 12px;
+            padding: 13px 15px;
+        }
+
+        [data-testid="stMetricLabel"] {
+            font-size: 0.84rem;
+            color: #cbd5e1;
+        }
+
+        [data-testid="stMetricValue"] {
+            font-size: 1.62rem;
+            font-weight: 700;
+        }
+
+        /* Sidebar */
+        section[data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #171a20 0%, #12151a 100%);
+            border-right: 1px solid rgba(148,163,184,0.16);
+        }
+
+        section[data-testid="stSidebar"] > div {
+            padding: 1.15rem 1rem 1rem 1rem;
+        }
+
+        section[data-testid="stSidebar"] ::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        section[data-testid="stSidebar"] ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        section[data-testid="stSidebar"] ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 10px;
+        }
+
+        .sidebar-brand {
+            padding: 0.2rem 0.2rem 0.9rem 0.2rem;
+        }
+
+        .sidebar-brand-title {
+            font-size: 1.22rem;
+            font-weight: 750;
+            line-height: 1.12;
+            letter-spacing: -0.01em;
+        }
+
+        .sidebar-brand-subtitle {
+            margin-top: 0.45rem;
+            color: #8f99a8;
+            font-size: 0.76rem;
+            line-height: 1.35;
+        }
+
+        .sidebar-section {
+            margin-top: 0.75rem;
+            margin-bottom: 0.45rem;
+            color: #f1f5f9;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .sidebar-caption {
+            color: #788394;
+            font-size: 0.70rem;
+            line-height: 1.45;
+            padding-top: 0.35rem;
+        }
+
+        section[data-testid="stSidebar"] div[role="radiogroup"] {
+            gap: 0.25rem;
+        }
+
+        section[data-testid="stSidebar"] div[role="radiogroup"] label {
+            border-radius: 8px;
+            padding: 0.42rem 0.55rem;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+            background: rgba(96,165,250,0.08);
+        }
+
+        section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true"] {
+            background: rgba(59,130,246,0.13);
+        }
+
+        section[data-testid="stSidebar"] [data-baseweb="select"] > div {
+            background: #0f1217;
+            border: 1px solid #303744;
+            border-radius: 8px;
+            min-height: 40px;
+        }
+
+        section[data-testid="stSidebar"] [data-baseweb="select"] > div:hover {
+            border-color: #60a5fa;
+        }
+
+        section[data-testid="stSidebar"] label {
+            color: #cbd5e1;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        section[data-testid="stSidebar"] hr {
+            border-color: rgba(148,163,184,0.12);
+            margin: 0.85rem 0;
+        }
+
         .insight-card {
             border: 1px solid rgba(148,163,184,0.20);
             border-radius: 10px;
@@ -54,18 +165,16 @@ st.markdown(
             min-height: 88px;
             background: rgba(255,255,255,0.025);
         }
+
         .insight-label {
             color: #94a3b8;
             font-size: 0.8rem;
             margin-bottom: 5px;
         }
+
         .insight-value {
             font-size: 1.05rem;
             font-weight: 650;
-        }
-
-        [data-testid="stHeader"] {
-            display: none;
         }
     </style>
     """,
@@ -121,16 +230,26 @@ def base_layout(fig, height=360):
     return fig
 
 # -------------------- Sidebar --------------------
-st.sidebar.title("🛒 E-Commerce Analytics")
-st.sidebar.caption("Capstone Business Intelligence Dashboard")
+st.sidebar.markdown(
+    """
+    <div class="sidebar-brand">
+        <div class="sidebar-brand-title">🛒 E-Commerce<br>Analytics</div>
+        <div class="sidebar-brand-subtitle">Capstone Business Intelligence Dashboard</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.sidebar.markdown('<div class="sidebar-section">DASHBOARD</div>', unsafe_allow_html=True)
 
 page = st.sidebar.radio(
     "Dashboard",
     ["Executive Overview", "Product & Sales", "Customer Analytics"],
+    label_visibility="collapsed",
 )
 
 st.sidebar.divider()
-st.sidebar.subheader("Filters")
+st.sidebar.markdown('<div class="sidebar-section">FILTERS</div>', unsafe_allow_html=True)
 
 year_options = sorted(df["year"].dropna().astype(int).unique().tolist())
 category_options = sorted(df["category"].dropna().unique().tolist())
@@ -470,4 +589,13 @@ else:
     )
 
 st.sidebar.divider()
-st.sidebar.caption("E-Commerce Analytics Capstone • Python + SQL + Streamlit")
+st.sidebar.markdown(
+    """
+    <div class="sidebar-caption">
+        <b>E-Commerce Analytics Capstone</b><br>
+        Python • SQL • Streamlit<br><br>
+        Interactive business intelligence dashboard
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
